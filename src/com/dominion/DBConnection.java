@@ -1,20 +1,24 @@
-package com.dominion;
+package com.dominion; // Keep this if you are using a package
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBConnection {
-    // Database runs on port 3306 (Not 8080)
-    private static final String URL = "jdbc:mysql://127.0.0.1:3306/dominion_bookstore?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
+
+    // Converted from your Railway screenshot
+    private static final String URL = "jdbc:mysql://mysql.railway.internal:3306/railway?useSSL=false&allowPublicKeyRetrieval=true";
+
+    // From your screenshot
     private static final String USER = "root";
-    private static final String PASSWORD = ""; // Empty password
+
+    // From your screenshot
+    private static final String PASSWORD = "WUMLTZChboFxpxMXLkdkHeUmZQuPsBdj";
 
     public static Connection getConnection() throws SQLException {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (ClassNotFoundException e) {
-            System.out.println("MySQL Driver missing! Add the JAR to WEB-INF/lib");
             e.printStackTrace();
         }
         return DriverManager.getConnection(URL, USER, PASSWORD);
