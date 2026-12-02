@@ -1,4 +1,4 @@
-package com.dominion; // Keep this if you are using a package
+package com.dominion;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -6,13 +6,12 @@ import java.sql.SQLException;
 
 public class DBConnection {
 
-    // Converted from your Railway screenshot
-    private static final String URL = "jdbc:mysql://mysql.railway.internal:3306/railway?useSSL=false&allowPublicKeyRetrieval=true";
+    // The internal URL for Railway. Note the database name is 'railway' at the end.
+    private static final String URL = "jdbc:mysql://mysql.railway.internal:3306/railway?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
 
-    // From your screenshot
     private static final String USER = "root";
 
-    // From your screenshot
+    // The exact password from your Railway Variables tab
     private static final String PASSWORD = "WUMLTZChboFxpxMXLkdkHeUmZQuPsBdj";
 
     public static Connection getConnection() throws SQLException {
