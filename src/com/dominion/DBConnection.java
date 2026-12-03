@@ -6,12 +6,14 @@ import java.sql.SQLException;
 
 public class DBConnection {
 
-    // The internal URL for Railway. Note the database name is 'railway' at the end.
+    // 1. The URL uses the Railway Internal Host, port 3306, and the database name 'railway'
     private static final String URL = "jdbc:mysql://mysql.railway.internal:3306/railway?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
 
+    // 2. The username for Railway MySQL is usually 'root'
     private static final String USER = "root";
 
-    // The exact password from your Railway Variables tab
+    // 3. Paste your exact Railway MYSQL_ROOT_PASSWORD here.
+    // MAKE SURE there are no extra spaces before or after the quotes.
     private static final String PASSWORD = "WUMLTZChboFxpxMXLkdkHeUmZQuPsBdj";
 
     public static Connection getConnection() throws SQLException {
