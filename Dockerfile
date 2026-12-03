@@ -1,14 +1,12 @@
-# Use a Tomcat image compatible with your Jakarta Servlet API
+# Stage 1: Build the WAR file using Maven
+FROM maven:3.8.5-openjdk-17 AS build
+WORKDIR /app
+COPY . .
+RUN mvn clean package
+
+# Stage 2: Deploy the WAR to Tomcat
 FROM tomcat:10.1-jdk17
-
-# Remove the default Tomcat welcome page
 RUN rm -rf /usr/local/tomcat/webapps/*
-
-# Copy the WAR file built by Maven into Tomcat's webapps folder
-COPY target/ROOT.war /usr/local/tomcat/webapps/ROOT.war
-
-# Expose the port Tomcat listens on
+COPY --from=build /app/target/ROOT.war /usr/local/tomcat/webapps/ROOT.war
 EXPOSE 8080
-
-# Start Tomcat
 CMD ["catalina.sh", "run"]
